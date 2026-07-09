@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IRO — Issues Reporting Outlet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a href="#home" class="brand" data-nav="home">
+      <span class="brand-mark" aria-hidden="true">IRO</span>
+      <span class="brand-name">Issues Reporting Outlet</span>
+    </a>
+    <nav class="main-nav" aria-label="Primary">
+      <a href="#home" data-nav="home">Home</a>
+      <a href="#report" data-nav="report">Report an issue</a>
+      <a href="#track" data-nav="track">Track a report</a>
+      <a href="#admin" data-nav="admin">Admin</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- HOME -->
+  <section id="home" class="view">
+    <div class="hero">
+      <div class="wrap hero-inner">
+        <p class="eyebrow">Akungba · Iwaro · Etioro · Ayegunle</p>
+        <h1>A steady channel between campus and community.</h1>
+        <p class="hero-lede">IRO gives AAUA students and host-community indigenes one honest place to raise an issue, follow it, and see it through to resolution — no phone calls, no waiting room, no guessing where it went.</p>
+        <div class="hero-actions">
+          <a href="#report" class="btn btn-primary" data-nav="report">Report an issue</a>
+          <a href="#track" class="btn btn-ghost" data-nav="track">Track a report</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="stat-row" id="home-stats" aria-label="Reporting overview">
+        <div class="stat-card">
+          <span class="stat-num" id="stat-total">0</span>
+          <span class="stat-label">Reports filed</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num" id="stat-review">0</span>
+          <span class="stat-label">Under review</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num" id="stat-resolved">0</span>
+          <span class="stat-label">Resolved</span>
+        </div>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-card">
+          <h2>For students</h2>
+          <p>Something happen off-campus that shouldn't have? File it in a few minutes, with your identity protected unless you choose to share it.</p>
+        </div>
+        <div class="info-card">
+          <h2>For indigenes</h2>
+          <p>Concerns about student conduct in your community deserve a real channel — not just word of mouth. Report it here in plain language.</p>
+        </div>
+        <div class="info-card">
+          <h2>What happens next</h2>
+          <p>Every report gets a reference number. An administrator reviews it, and you can check its status at any time.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REPORT -->
+  <section id="report" class="view hidden">
+    <div class="wrap narrow">
+      <p class="eyebrow">New report</p>
+      <h1 class="section-title">Tell us what happened</h1>
+      <p class="section-lede">Fields marked <span class="req">*</span> are required. You may submit without giving your name.</p>
+
+      <form id="report-form" novalidate>
+        <fieldset>
+          <legend>Who is reporting?</legend>
+          <div class="radio-row">
+            <label class="radio-pill"><input type="radio" name="reporterType" value="Student" required> Student</label>
+            <label class="radio-pill"><input type="radio" name="reporterType" value="Indigene"> Indigene</label>
+            <label class="radio-pill"><input type="radio" name="reporterType" value="Both"> Both</label>
+          </div>
+        </fieldset>
+
+        <label class="field">
+          <span>Community involved</span>
+          <select name="community">
+            <option value="Akungba">Akungba</option>
+            <option value="Iwaro">Iwaro</option>
+            <option value="Etioro">Etioro</option>
+            <option value="Ayegunle">Ayegunle</option>
+            <option value="Not applicable">Not applicable</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Category <span class="req">*</span></span>
+          <select name="category" required>
+            <option value="" disabled selected>Select a category</option>
+            <option>Harassment or intimidation</option>
+            <option>Theft or security concern</option>
+            <option>Landlord or accommodation dispute</option>
+            <option>Price exploitation</option>
+            <option>Cultural misunderstanding</option>
+            <option>Infrastructure or environmental issue</option>
+            <option>Other</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Describe the issue <span class="req">*</span></span>
+          <textarea name="description" rows="5" required minlength="10" placeholder="What happened, where, and when?"></textarea>
+        </label>
+
+        <label class="checkbox-row">
+          <input type="checkbox" name="anonymous" checked>
+          <span>Submit this report anonymously</span>
+        </label>
+
+        <div id="contact-field-wrap" class="hidden">
+          <label class="field">
+            <span>Contact info (phone or email)</span>
+            <input type="text" name="contact" placeholder="Only used to follow up with you">
+          </label>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">Submit report</button>
+      </form>
+
+      <div id="report-success" class="success-card hidden" role="status">
+        <h2>Report received</h2>
+        <p>Your reference number is</p>
+        <p class="ref-number" id="ref-number-display"></p>
+        <p class="muted">Save this number — you'll need it to track your report's status.</p>
+        <a href="#track" class="btn btn-ghost" data-nav="track">Track this report now</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRACK -->
+  <section id="track" class="view hidden">
+    <div class="wrap narrow">
+      <p class="eyebrow">Track a report</p>
+      <h1 class="section-title">Check a report's status</h1>
+      <p class="section-lede">Enter the reference number you received when you filed your report.</p>
+
+      <form id="track-form" class="track-form">
+        <input type="text" name="ref" placeholder="e.g. IRO-3F9K2" required>
+        <button type="submit" class="btn btn-primary">Check status</button>
+      </form>
+
+      <div id="track-result" class="hidden"></div>
+    </div>
+  </section>
+
+  <!-- ADMIN LOGIN -->
+  <section id="admin" class="view hidden">
+    <div class="wrap narrow">
+      <p class="eyebrow">Administrator</p>
+      <h1 class="section-title">Sign in</h1>
+      <p class="section-lede muted">Demo credentials — <code>admin</code> / <code>iro2026</code></p>
+
+      <form id="login-form" class="login-form">
+        <label class="field">
+          <span>Username</span>
+          <input type="text" name="username" required autocomplete="username">
+        </label>
+        <label class="field">
+          <span>Password</span>
+          <input type="password" name="password" required autocomplete="current-password">
+        </label>
+        <p id="login-error" class="error-text hidden">Incorrect username or password.</p>
+        <button type="submit" class="btn btn-primary btn-block">Sign in</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ADMIN DASHBOARD -->
+  <section id="dashboard" class="view hidden">
+    <div class="wrap">
+      <div class="dash-header">
+        <div>
+          <p class="eyebrow">Administrator</p>
+          <h1 class="section-title">All reports</h1>
+        </div>
+        <button id="logout-btn" class="btn btn-ghost">Sign out</button>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat-card"><span class="stat-num" id="dash-total">0</span><span class="stat-label">Total</span></div>
+        <div class="stat-card"><span class="stat-num" id="dash-submitted">0</span><span class="stat-label">Submitted</span></div>
+        <div class="stat-card"><span class="stat-num" id="dash-review">0</span><span class="stat-label">Under review</span></div>
+        <div class="stat-card"><span class="stat-num" id="dash-resolved">0</span><span class="stat-label">Resolved</span></div>
+      </div>
+
+      <div class="filter-row">
+        <label class="field field-inline">
+          <span>Status</span>
+          <select id="filter-status">
+            <option value="">All</option>
+            <option>Submitted</option>
+            <option>Under review</option>
+            <option>Resolved</option>
+          </select>
+        </label>
+        <label class="field field-inline">
+          <span>Category</span>
+          <select id="filter-category">
+            <option value="">All</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="table-wrap">
+        <table id="reports-table">
+          <thead>
+            <tr>
+              <th>Reference</th>
+              <th>Reporter</th>
+              <th>Community</th>
+              <th>Category</th>
+              <th>Description</th>
+              <th>Status</th>
+              <th>Filed</th>
+            </tr>
+          </thead>
+          <tbody id="reports-tbody"></tbody>
+        </table>
+        <p id="empty-state" class="empty-state hidden">No reports yet — filed reports will appear here.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>IRO — Issues Reporting Outlet · Built for AAUA students and the indigenes of Akungba, Iwaro, Etioro &amp; Ayegunle.</p>
+  </div>
+</footer>
+
+<script src="js/app.js"></script>
+</body>
+</html>
